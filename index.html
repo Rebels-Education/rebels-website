@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebels | O compound startup que reconstrói educação e desenvolvimento profissional no Brasil</title>
+  <link rel="alternate" hreflang="pt-BR" href="/" />
+  <link rel="alternate" hreflang="en" href="/en/" />
+  <link rel="alternate" hreflang="es" href="/es/" />
+  <link rel="alternate" hreflang="x-default" href="/" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:           #1e1e1e;
+      --ink-2:         #2b2b2b;
+      --ink-3:         #3a3a3a;
+      --paper:         #ffffff;
+      --paper-2:       #f5f2ec;
+      --paper-3:       #e8e2d4;
+      --crimson:       #a12020;
+      --crimson-2:     #7a1717;
+      --crimson-3:     #c94040;
+      --orange:        #ff8a00;
+      --orange-2:      #e07500;
+      --fg-1:          var(--ink);
+      --fg-2:          #4a4a4a;
+      --fg-3:          #7a7a7a;
+      --fg-inv-2:      #c8c4bc;
+      --fg-inv-3:      #8b8780;
+      --border-2:      rgba(30,30,30,0.14);
+      --font-display:  "Archivo Black", "Space Grotesk", Impact, sans-serif;
+      --font-body:     "Inter", "Space Grotesk", system-ui, sans-serif;
+      --font-mono:     "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+      --ease-out:      cubic-bezier(0.2, 0.8, 0.2, 1);
+      --dur-fast:      120ms;
+      --dur-med:       220ms;
+    }
+
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .rb-nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; gap: 24px;
+      background: var(--ink); color: var(--paper);
+      padding: 14px 48px;
+      border-bottom: 2px solid var(--ink-3);
+    }
+    .rb-nav-brand { display: flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
+    .rb-nav-brand img { height: 28px; width: auto; display: block; }
+    .rb-nav-links { flex: 1; display: flex; gap: 28px; justify-content: center; list-style: none; }
+    .rb-nav-links a {
+      font-family: var(--font-mono); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--paper); text-decoration: none;
+      padding: 4px 2px; border-bottom: 2px solid transparent;
+      transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .rb-nav-links a:hover { color: var(--orange); }
+    .rb-nav-links a.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+    .rb-lang { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; margin-left: auto; }
+    .rb-lang a {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--fg-inv-3); text-decoration: none;
+      padding: 4px 7px; border: 1px solid transparent; border-radius: 2px;
+      transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    }
+    .rb-lang a:hover { color: var(--paper); }
+    .rb-lang a.active { color: var(--ink); background: var(--orange); }
+    .rb-lang a[aria-current="page"] { pointer-events: none; }
+    .rb-lang-sep { color: var(--ink-3); font-size: 11px; user-select: none; }
+
+    .rb-btn {
+      font-family: var(--font-display); font-size: 13px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 14px 22px; border: 2px solid var(--ink);
+      background: var(--ink); color: var(--paper);
+      cursor: pointer; text-decoration: none; display: inline-block; line-height: 1;
+      box-shadow: 4px 4px 0 0 var(--ink-3);
+      transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+    .rb-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 0 var(--ink-3); color: var(--paper); text-decoration: none; }
+    .rb-btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 0 var(--ink); }
+    .rb-btn-sm { padding: 9px 14px; font-size: 11px; }
+    .rb-btn-lg { padding: 18px 28px; font-size: 15px; }
+    .rb-btn-crimson { background: var(--crimson); border-color: var(--crimson); color: var(--paper); box-shadow: 4px 4px 0 0 var(--crimson-2); }
+    .rb-btn-crimson:hover { background: var(--crimson-3); box-shadow: 6px 6px 0 0 var(--crimson-2); color: var(--paper); }
+    .rb-btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 0 var(--ink-3); }
+    .rb-btn-ghost:hover { color: var(--ink); }
+    .rb-btn-ghost-dark { background: transparent; color: var(--paper); border-color: var(--paper); box-shadow: 4px 4px 0 0 rgba(255,255,255,0.3); }
+    .rb-btn-ghost-dark:hover { box-shadow: 6px 6px 0 0 rgba(255,255,255,0.3); color: var(--paper); }
+
+    .rb-hero {
+      position: relative; background: var(--ink); color: var(--paper);
+      padding: 128px 48px 96px; overflow: hidden;
+      border-bottom: 2px solid var(--ink-3);
+    }
+    .rb-hero-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.08;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' seed='3'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.8'/></svg>");
+    }
+    .rb-hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+    .rb-display {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 24px 0 28px; color: var(--paper);
+    }
+    .rb-lede { font-family: var(--font-body); font-size: 20px; line-height: 1.55; color: var(--fg-inv-2); max-width: 640px; margin: 0 0 32px; }
+    .rb-lede b { color: var(--paper); font-weight: 700; }
+    .rb-hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .rb-eyebrow {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg-2);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .rb-eyebrow b { color: var(--crimson); font-weight: 700; }
+    .rb-eyebrow-inv { color: var(--fg-inv-2); }
+    .rb-eyebrow-inv b { color: var(--orange); }
+
+    .rb-section { padding: 96px 48px; }
+    .rb-section-paper  { background: var(--paper); color: var(--ink); }
+    .rb-section-paper2 { background: var(--paper-2); color: var(--ink); }
+    .rb-section-ink    { background: var(--ink); color: var(--paper); border-top: 2px solid var(--ink-3); }
+    .rb-section-head   { max-width: 900px; margin: 0 auto 56px; }
+    .rb-h-lg { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.98; text-transform: uppercase; letter-spacing: -0.02em; margin: 14px 0 20px; }
+    .rb-h-md { font-family: var(--font-display); font-size: 28px; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.01em; margin: 8px 0 16px; }
+    .rb-inv { color: var(--paper); }
+    .rb-lede-muted { font-size: 18px; color: var(--fg-2); line-height: 1.55; max-width: 640px; margin: 0; }
+
+    .rb-marker        { background: linear-gradient(180deg, transparent 55%, var(--orange) 55%); padding: 0 0.08em; }
+    .rb-marker-crimson { background: linear-gradient(180deg, transparent 55%, var(--crimson) 55%); color: var(--paper); padding: 0 0.12em; }
+    .rb-marker-orange  { background: linear-gradient(180deg, transparent 55%, var(--orange) 55%);  color: var(--ink); padding: 0 0.12em; }
+
+    .rb-prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1200px; margin: 0 auto; }
+    .rb-prod { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 0 var(--ink); padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 14px; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+    .rb-prod:hover { transform: translate(-3px,-3px); box-shadow: 12px 12px 0 0 var(--ink); }
+    .rb-prod-dark { background: var(--ink); color: var(--paper); box-shadow: 8px 8px 0 0 var(--crimson); }
+    .rb-prod-dark:hover { box-shadow: 12px 12px 0 0 var(--crimson); }
+    .rb-prod-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid currentColor; }
+    .rb-prod-num   { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; opacity: 0.7; }
+    .rb-prod-layer { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--crimson); font-weight: 600; }
+    .rb-prod-dark .rb-prod-layer { color: var(--orange); }
+    .rb-prod-title { font-family: var(--font-display); font-size: 36px; text-transform: uppercase; letter-spacing: -0.02em; margin: 4px 0 2px; }
+    .rb-prod-copy  { font-family: var(--font-body); font-size: 15px; line-height: 1.6; opacity: 0.82; flex: 1; }
+    .rb-prod-link  { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 2px solid var(--crimson); padding-bottom: 2px; align-self: flex-start; }
+    .rb-prod-dark .rb-prod-link { border-bottom-color: var(--orange); }
+
+    .rb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+    .rb-stat { border-top: 2px solid var(--ink-3); padding-top: 18px; }
+    .rb-stat-n { font-family: var(--font-mono); font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--orange); }
+    .rb-stat-l { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; margin-top: 10px; color: var(--fg-inv-2); }
+
+    .rb-thesis { max-width: 760px; margin: 0 auto; }
+    .rb-thesis-body { font-family: var(--font-body); font-size: 22px; line-height: 1.55; color: var(--ink); margin: 18px 0; }
+    .rb-thesis-body b { font-weight: 700; }
+    .rb-thesis-kicker { font-family: var(--font-display); font-size: clamp(1.75rem,3.2vw,2.5rem); line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; margin-top: 36px; color: var(--ink); }
+
+    .rb-team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); max-width: 1200px; margin: 0 auto; }
+    .rb-team-card { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 20px 24px; background: var(--paper-2); transition: background var(--dur-fast) var(--ease-out); }
+    .rb-team-card:hover { background: var(--paper); }
+    .rb-team-name { font-family: var(--font-display); font-size: 15px; text-transform: uppercase; letter-spacing: 0em; color: var(--ink); margin: 0 0 6px; line-height: 1.1; }
+    .rb-team-role-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--crimson); font-weight: 600; margin: 0 0 3px; }
+    .rb-team-role-desc  { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg-3); line-height: 1.4; }
+
+    .rb-cta-wrap { max-width: 760px; margin: 0 auto; }
+    .rb-cta-box { padding: 56px 48px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 0 var(--crimson); background: var(--paper); }
+    .rb-cta-box .rb-lede { color: var(--fg-2); margin-bottom: 28px; max-width: 640px; }
+
+    .rb-footer { background: var(--ink); color: var(--paper); padding: 56px 48px 32px; }
+    .rb-footer-top { display: flex; align-items: center; gap: 32px; padding-bottom: 32px; border-bottom: 2px solid var(--ink-3); max-width: 1200px; margin: 0 auto; }
+    .rb-footer-logo { height: 40px; width: auto; }
+    .rb-footer-tag { font-family: var(--font-body); font-size: 16px; color: var(--fg-inv-2); margin: 0; }
+    .rb-footer .rb-lang { margin-left: auto; }
+    .rb-footer-bottom { display: flex; gap: 32px; flex-wrap: wrap; max-width: 1200px; margin: 20px auto 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-inv-3); }
+
+    .rb-modal-scrim { position: fixed; inset: 0; background: rgba(30,30,30,0.72); display: none; place-items: center; z-index: 100; padding: 24px; }
+    .rb-modal-scrim.open { display: grid; }
+    .rb-modal { background: var(--paper); border: 2px solid var(--ink); box-shadow: 12px 12px 0 0 var(--crimson); padding: 36px 32px; width: 100%; max-width: 520px; }
+    .rb-lbl { display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg-2); margin: 16px 0 6px; }
+    .rb-in { font-family: var(--font-body); font-size: 15px; padding: 12px 14px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); width: 100%; outline: none; }
+    .rb-in:focus { box-shadow: 4px 4px 0 0 var(--crimson); }
+    .rb-in-ta { min-height: 96px; resize: vertical; font-family: var(--font-body); }
+    .rb-modal-ctas { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    .rb-modal-sent { text-align: center; padding: 24px 0; }
+    .rb-modal-sent-mark { font-family: var(--font-display); font-size: 56px; color: var(--crimson); line-height: 1; margin-bottom: 12px; }
+
+    @media (max-width: 900px) {
+      .rb-nav { padding: 12px 20px; gap: 12px; }
+      .rb-nav-links { gap: 16px; overflow-x: auto; }
+      .rb-hero { padding: 72px 24px 64px; }
+      .rb-section { padding: 64px 24px; }
+      .rb-prod-grid { grid-template-columns: 1fr; }
+      .rb-stats { grid-template-columns: 1fr 1fr; }
+      .rb-cta-box { padding: 32px 24px; }
+      .rb-footer { padding: 40px 24px 24px; }
+      .rb-footer-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+    @media (max-width: 540px) {
+      .rb-stats { grid-template-columns: 1fr; }
+      .rb-nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="rb-nav">
+    <a href="#home" class="rb-nav-brand">
+      <img src="assets/logos/rebels-logo-white.png" alt="Rebels" />
+    </a>
+    <nav aria-label="Principal">
+      <ul class="rb-nav-links">
+        <li><a href="#tese">A Tese</a></li>
+        <li><a href="#sistema">O Sistema</a></li>
+        <li><a href="#compound">Compound</a></li>
+        <li><a href="#team">Time</a></li>
+      </ul>
+    </nav>
+    <button class="rb-btn rb-btn-sm rb-btn-crimson" onclick="openModal()">Conversar</button>
+    <div class="rb-lang" role="navigation" aria-label="Idioma">
+      <a href="/" class="active" aria-current="page" hreflang="pt-BR">PT</a>
+      <span class="rb-lang-sep" aria-hidden="true">/</span>
+      <a href="/en/" hreflang="en">EN</a>
+      <span class="rb-lang-sep" aria-hidden="true">/</span>
+      <a href="/es/" hreflang="es">ES</a>
+    </div>
+  </header>
+
+  <section class="rb-hero" id="home">
+    <div class="rb-hero-grain" aria-hidden="true"></div>
+    <div class="rb-hero-inner">
+      <div class="rb-eyebrow rb-eyebrow-inv"><b>◆</b> COMPOUND STARTUP · BRASIL · 2026</div>
+      <h1 class="rb-display">Rebels</h1>
+      <p class="rb-lede" style="font-size:22px;font-weight:500;color:var(--paper);margin-bottom:16px;">O compound startup de educação e desenvolvimento profissional do Brasil.</p>
+      <p class="rb-lede">Três produtos. Uma camada de inteligência. Cada dado que um gera torna os outros mais potentes.</p>
+      <div class="rb-hero-ctas">
+        <a href="#tese" class="rb-btn rb-btn-crimson">Entenda a tese →</a>
+        <button class="rb-btn rb-btn-ghost-dark" onclick="openModal()">Falar com vendas</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-paper2" id="tese">
+    <div class="rb-thesis">
+      <div class="rb-eyebrow"><b>01 ·</b> A TESE</div>
+      <p class="rb-thesis-body">
+        Construímos três produtos em torno de uma única camada: o <b>dado de aprendizagem e performance</b>.
+      </p>
+      <p class="rb-thesis-body">
+        A Imaginie captura <b>como</b> a pessoa pensa e escreve. A Fábrica de Provas mede <b>o que</b> ela sabe e onde trava. O BRG usa tudo isso para guiar a jornada profissional. Não são produtos separados — é um <span class="rb-marker">sistema composto</span> onde cada camada alimenta a próxima.
+      </p>
+      <p class="rb-thesis-body">Quem faz só correção compete com dezenas. Quem faz só prova compete com centenas.</p>
+      <p class="rb-thesis-kicker">Quem conecta escrita, avaliação e carreira numa única inteligência — <span class="rb-marker-crimson">esse não tem concorrente</span>.</p>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-paper" id="sistema">
+    <div class="rb-section-head">
+      <div class="rb-eyebrow"><b>02 ·</b> O SISTEMA</div>
+      <h2 class="rb-h-lg">Três produtos.<br>Uma <span class="rb-marker">camada</span>.</h2>
+      <p class="rb-lede-muted">Cada dado que entra por um lado sai como vantagem competitiva do outro.</p>
+    </div>
+    <div class="rb-prod-grid">
+      <article class="rb-prod">
+        <div class="rb-prod-head">
+          <span class="rb-prod-num">01</span>
+          <span class="rb-prod-layer">LINGUAGEM</span>
+        </div>
+        <h3 class="rb-prod-title">Imaginie</h3>
+        <p class="rb-prod-copy">Correção de redações com IA e feedback personalizado em minutos. O motor que captura como cada pessoa pensa, argumenta e estrutura ideias.</p>
+        <a href="#" class="rb-prod-link">Ver produto →</a>
+      </article>
+      <article class="rb-prod rb-prod-dark">
+        <div class="rb-prod-head">
+          <span class="rb-prod-num">02</span>
+          <span class="rb-prod-layer">AVALIAÇÃO</span>
+        </div>
+        <h3 class="rb-prod-title">Fábrica de Provas</h3>
+        <p class="rb-prod-copy">Avaliações inteligentes para certificações corporativas e processos seletivos seguros. Centenas de empresas medindo competência real — não achismo.</p>
+        <a href="#" class="rb-prod-link">Ver produto →</a>
+      </article>
+      <article class="rb-prod">
+        <div class="rb-prod-head">
+          <span class="rb-prod-num">03</span>
+          <span class="rb-prod-layer">JORNADA</span>
+        </div>
+        <h3 class="rb-prod-title">BRG Educacional</h3>
+        <p class="rb-prod-copy">IA que acompanha a pessoa do primeiro estudo à requalificação de carreira. Usa os dados de linguagem e performance do sistema para guiar cada passo.</p>
+        <a href="#" class="rb-prod-link">Ver produto →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-ink" id="compound">
+    <div class="rb-section-head">
+      <div class="rb-eyebrow rb-eyebrow-inv"><b>03 ·</b> POR QUE COMPOUND</div>
+    </div>
+    <div class="rb-stats">
+      <div class="rb-stat">
+        <div class="rb-stat-n" data-target="3">3</div>
+        <div class="rb-stat-l">produtos integrados</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n" data-target="22">22</div>
+        <div class="rb-stat-l">agentes de IA transversais</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n" data-target="26">26</div>
+        <div class="rb-stat-l">pessoas operando o sistema</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n" data-target="1">1</div>
+        <div class="rb-stat-l">camada de dados unificada</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-paper2" id="team">
+    <div class="rb-section-head">
+      <div class="rb-eyebrow"><b>04 ·</b> QUEM OPERA O SISTEMA</div>
+      <h2 class="rb-h-lg">O <span class="rb-marker">time</span>.</h2>
+    </div>
+    <div class="rb-team-grid">
+      <div class="rb-team-card">
+        <div class="rb-team-name">Daniel Machado</div>
+        <div class="rb-team-role-title">CEO &amp; N1</div>
+        <div class="rb-team-role-desc">Visionário em EdTech e IA</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Rodrigo Meira</div>
+        <div class="rb-team-role-title">CFDO</div>
+        <div class="rb-team-role-desc">Ciência de Dados, Finanças, Contabilidade, Folha &amp; Precificação</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Mayara Matos</div>
+        <div class="rb-team-role-title">Head Product</div>
+        <div class="rb-team-role-desc">Inovação em Produtos EdTech</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Bruna Antunes</div>
+        <div class="rb-team-role-title">Head Systems / AgentOps</div>
+        <div class="rb-team-role-desc">Automação &amp; Integração de Sistemas</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Isabella (Binha)</div>
+        <div class="rb-team-role-title">Head Biz Dev</div>
+        <div class="rb-team-role-desc">Desenvolvimento de Negócios</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Ana Luiza Silveira</div>
+        <div class="rb-team-role-title">Head Customer Success</div>
+        <div class="rb-team-role-desc">Sucesso e Retenção de Clientes</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Bruno Daher</div>
+        <div class="rb-team-role-title">Head Revenue — Fábrica de Provas</div>
+        <div class="rb-team-role-desc">Liderança Comercial B2B</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Bernardo Machado</div>
+        <div class="rb-team-role-title">Head Revenue — Imaginie + BRG</div>
+        <div class="rb-team-role-desc">Estratégia Comercial EdTech</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Tharsis Campos</div>
+        <div class="rb-team-role-title">CTO — Fábrica de Provas</div>
+        <div class="rb-team-role-desc">Arquitetura &amp; Tecnologia</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Diego Martins</div>
+        <div class="rb-team-role-title">CTO — Imaginie + BRG</div>
+        <div class="rb-team-role-desc">Desenvolvimento &amp; Infraestrutura</div>
+      </div>
+      <div class="rb-team-card">
+        <div class="rb-team-name">Roberta Rinaldi</div>
+        <div class="rb-team-role-title">Head Pedagogy</div>
+        <div class="rb-team-role-desc">Metodologia &amp; Conteúdo Educacional</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-paper" id="contato">
+    <div class="rb-cta-wrap">
+      <div class="rb-cta-box">
+        <div class="rb-eyebrow"><b>05 ·</b> VAMOS CONVERSAR</div>
+        <h2 class="rb-h-lg">Vamos conversar.</h2>
+        <p class="rb-lede">Escola, empresa ou investidor — se o que você leu faz sentido, a conversa começa aqui.</p>
+        <button class="rb-btn rb-btn-crimson rb-btn-lg" onclick="openModal()">Fale com a Rebels</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rb-footer">
+    <div class="rb-footer-top">
+      <img src="assets/logos/rebels-logo-white.png" alt="Rebels" class="rb-footer-logo" />
+      <p class="rb-footer-tag">Compound startup de educação e desenvolvimento profissional.</p>
+      <div class="rb-lang" role="navigation" aria-label="Idioma">
+        <a href="/" class="active" aria-current="page" hreflang="pt-BR">PT</a>
+        <span class="rb-lang-sep" aria-hidden="true">/</span>
+        <a href="/en/" hreflang="en">EN</a>
+        <span class="rb-lang-sep" aria-hidden="true">/</span>
+        <a href="/es/" hreflang="es">ES</a>
+      </div>
+    </div>
+    <div class="rb-footer-bottom">
+      <span>© 2026 Rebels Education</span>
+      <span>São Paulo · Brasil</span>
+      <span>Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <div class="rb-modal-scrim" id="contact-modal">
+    <div class="rb-modal">
+      <div class="rb-eyebrow"><b>◆</b> FALE COM A REBELS</div>
+      <h3 class="rb-h-md">Conta o que você está construindo.</h3>
+      <div id="modal-form">
+        <form onsubmit="submitModal(event)">
+          <label class="rb-lbl">Nome</label>
+          <input class="rb-in" placeholder="Seu nome" />
+          <label class="rb-lbl">Email</label>
+          <input class="rb-in" type="email" placeholder="voce@empresa.com.br" />
+          <label class="rb-lbl">Mensagem</label>
+          <textarea class="rb-in rb-in-ta" placeholder="O que você quer construir?"></textarea>
+          <div class="rb-modal-ctas">
+            <button type="button" class="rb-btn rb-btn-ghost" onclick="closeModal()">Cancelar</button>
+            <button class="rb-btn rb-btn-crimson">Enviar →</button>
+          </div>
+        </form>
+      </div>
+      <div id="modal-sent" style="display:none">
+        <div class="rb-modal-sent">
+          <div class="rb-modal-sent-mark">✓</div>
+          <p style="font-size:18px;color:var(--fg-2);margin-bottom:24px;">Recebido. A gente responde em até 48h.</p>
+          <button class="rb-btn rb-btn-ghost" onclick="closeModal()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    function openModal() {
+      document.getElementById('modal-form').style.display = '';
+      document.getElementById('modal-sent').style.display = 'none';
+      document.getElementById('contact-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('contact-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function submitModal(e) {
+      e.preventDefault();
+      document.getElementById('modal-form').style.display = 'none';
+      document.getElementById('modal-sent').style.display = '';
+    }
+    document.getElementById('contact-modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    const statsGrid = document.querySelector('.rb-stats');
+    if (statsGrid) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.rb-stat-n').forEach(stat => {
+              const target = parseInt(stat.dataset.target);
+              let current = 0; const inc = target / 50;
+              const timer = setInterval(() => {
+                current += inc;
+                if (current >= target) { current = target; clearInterval(timer); }
+                stat.textContent = Math.floor(current);
+              }, 30);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.7 });
+      obs.observe(statsGrid);
+    }
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.rb-nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => { if (window.pageYOffset >= sec.offsetTop - 120) current = sec.id; });
+      navLinks.forEach(link => { link.classList.toggle('active', link.getAttribute('href') === '#' + current); });
+    }, { passive: true });
+  </script>
+</body>
+</html>

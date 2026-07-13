@@ -1,0 +1,70 @@
+name: Deploy to S3 + CloudFront
+
+# Publica o site estático (HTML + assets) no S3 e invalida o cache do
+# CloudFront a cada push na branch main. Também pode ser disparado manualmente.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Evita deploys concorrentes pisando uns nos outros.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    env:
+      AWS_REGION: us-east-1
+      S3_BUCKET: rebels-prod-site
+      CLOUDFRONT_DISTRIBUTION_ID: E5OO9ZOS86ATC
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # 1) Assets estáticos (logos, etc.) com cache longo e imutável.
+      #    Tudo que NÃO é HTML pode ser cacheado agressivamente pelo CDN.
+      - name: Sync static assets (long cache)
+        run: |
+          aws s3 sync . "s3://${S3_BUCKET}" \
+            --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude ".gitignore" \
+            --exclude ".claude/*" \
+            --exclude ".idea/*" \
+            --exclude ".DS_Store" \
+            --exclude "cloudfront-rewrite.js" \
+            --exclude "*.html" \
+            --cache-control "public, max-age=31536000, immutable"
+
+      # 2) HTML por último, com cache curto (sempre revalida) para o conteúdo
+      #    novo aparecer assim que o cache do CDN expira. O --delete do passo 1
+      #    já removeu HTMLs órfãos; aqui não usamos --delete para não apagar os
+      #    assets recém-enviados.
+      - name: Sync HTML (short cache)
+        run: |
+          aws s3 sync . "s3://${S3_BUCKET}" \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "public, max-age=0, must-revalidate" \
+            --content-type "text/html; charset=utf-8"
+
+      # 3) Invalida o cache do CloudFront para servir a versão nova.
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/*"
