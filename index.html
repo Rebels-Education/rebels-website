@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rebels | O compound startup que reconstrói educação e desenvolvimento profissional no Brasil</title>
+  <title>Rebels — Tecnologia de avaliação e desenvolvimento educacional</title>
+  <meta name="description" content="Quatro produtos que avaliam, corrigem e orientam a jornada de aprendizagem — de escolas de educação básica a processos seletivos corporativos. Mais de 800 instituições em 20 estados.">
+  <meta property="og:title" content="Rebels — Tecnologia de avaliação e desenvolvimento educacional">
+  <meta property="og:description" content="As avaliações que a educação brasileira usa todos os dias.">
+  <meta property="og:type" content="website">
   <link rel="alternate" hreflang="pt-BR" href="/" />
   <link rel="alternate" hreflang="en" href="/en/" />
   <link rel="alternate" hreflang="es" href="/es/" />
@@ -114,14 +118,16 @@
     .rb-hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
     .rb-display {
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, 9vw, 7.5rem);
-      line-height: 0.92; letter-spacing: -0.03em;
+      font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+      line-height: 0.98; letter-spacing: -0.02em;
       text-transform: uppercase;
       margin: 24px 0 28px; color: var(--paper);
     }
     .rb-lede { font-family: var(--font-body); font-size: 20px; line-height: 1.55; color: var(--fg-inv-2); max-width: 640px; margin: 0 0 32px; }
     .rb-lede b { color: var(--paper); font-weight: 700; }
-    .rb-hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .rb-hero-ctas { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+    .rb-hero-textlink { font-family: var(--font-body); font-size: 15px; color: var(--fg-inv-2); text-decoration: underline; text-underline-offset: 3px; }
+    .rb-hero-textlink:hover { color: var(--paper); }
 
     .rb-eyebrow {
       font-family: var(--font-mono); font-size: 12px; font-weight: 500;
@@ -146,7 +152,8 @@
     .rb-marker-crimson { background: linear-gradient(180deg, transparent 55%, var(--crimson) 55%); color: var(--paper); padding: 0 0.12em; }
     .rb-marker-orange  { background: linear-gradient(180deg, transparent 55%, var(--orange) 55%);  color: var(--ink); padding: 0 0.12em; }
 
-    .rb-prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1200px; margin: 0 auto; }
+    .rb-prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 1080px; margin: 0 auto; }
+    .rb-prod-audience { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65; margin-top: -8px; }
     .rb-prod { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 0 var(--ink); padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 14px; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
     .rb-prod:hover { transform: translate(-3px,-3px); box-shadow: 12px 12px 0 0 var(--ink); }
     .rb-prod-dark { background: var(--ink); color: var(--paper); box-shadow: 8px 8px 0 0 var(--crimson); }
@@ -160,10 +167,24 @@
     .rb-prod-link  { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 2px solid var(--crimson); padding-bottom: 2px; align-self: flex-start; }
     .rb-prod-dark .rb-prod-link { border-bottom-color: var(--orange); }
 
+    .rb-stats-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg-inv-3); text-align: center; margin: 0 0 40px; }
     .rb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
     .rb-stat { border-top: 2px solid var(--ink-3); padding-top: 18px; }
-    .rb-stat-n { font-family: var(--font-mono); font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--orange); }
+    .rb-stat-n { font-family: var(--font-mono); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--orange); }
     .rb-stat-l { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; margin-top: 10px; color: var(--fg-inv-2); }
+
+    .rb-logos-row { display: flex; flex-wrap: wrap; gap: 12px 40px; max-width: 1200px; margin: 0 auto 56px; padding-bottom: 40px; border-bottom: 2px solid var(--border-2); }
+    .rb-logos-row span { font-family: var(--font-mono); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-2); }
+
+    .rb-trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+    .rb-trust-item { border-top: 2px solid var(--ink-3); padding-top: 16px; }
+    .rb-trust-item h4 { font-family: var(--font-display); font-size: 17px; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .rb-trust-item p { font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+
+    .rb-pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+    .rb-pillar { border-top: 2px solid var(--paper); padding-top: 20px; }
+    .rb-pillar-title { font-family: var(--font-display); font-size: 19px; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 10px; color: var(--paper); }
+    .rb-pillar-desc { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--fg-inv-2); }
 
     .rb-thesis { max-width: 760px; margin: 0 auto; }
     .rb-thesis-body { font-family: var(--font-body); font-size: 22px; line-height: 1.55; color: var(--ink); margin: 18px 0; }
@@ -182,10 +203,15 @@
     .rb-cta-box .rb-lede { color: var(--fg-2); margin-bottom: 28px; max-width: 640px; }
 
     .rb-footer { background: var(--ink); color: var(--paper); padding: 56px 48px 32px; }
-    .rb-footer-top { display: flex; align-items: center; gap: 32px; padding-bottom: 32px; border-bottom: 2px solid var(--ink-3); max-width: 1200px; margin: 0 auto; }
+    .rb-footer-top { display: flex; align-items: center; gap: 32px; padding-bottom: 32px; max-width: 1200px; margin: 0 auto; }
     .rb-footer-logo { height: 40px; width: auto; }
     .rb-footer-tag { font-family: var(--font-body); font-size: 16px; color: var(--fg-inv-2); margin: 0; }
     .rb-footer .rb-lang { margin-left: auto; }
+    .rb-footer-cols { display: flex; gap: 48px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding: 32px 0; border-top: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); }
+    .rb-footer-col h4 { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-inv-3); margin: 0 0 14px; }
+    .rb-footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .rb-footer-col a { font-family: var(--font-body); font-size: 14px; color: var(--fg-inv-2); text-decoration: none; }
+    .rb-footer-col a:hover { color: var(--orange); }
     .rb-footer-bottom { display: flex; gap: 32px; flex-wrap: wrap; max-width: 1200px; margin: 20px auto 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-inv-3); }
 
     .rb-modal-scrim { position: fixed; inset: 0; background: rgba(30,30,30,0.72); display: none; place-items: center; z-index: 100; padding: 24px; }
@@ -206,9 +232,11 @@
       .rb-section { padding: 64px 24px; }
       .rb-prod-grid { grid-template-columns: 1fr; }
       .rb-stats { grid-template-columns: 1fr 1fr; }
+      .rb-trust-grid, .rb-pillar-grid { grid-template-columns: 1fr; }
       .rb-cta-box { padding: 32px 24px; }
       .rb-footer { padding: 40px 24px 24px; }
       .rb-footer-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .rb-footer-cols { gap: 32px; }
     }
     @media (max-width: 540px) {
       .rb-stats { grid-template-columns: 1fr; }
@@ -224,13 +252,13 @@
     </a>
     <nav aria-label="Principal">
       <ul class="rb-nav-links">
-        <li><a href="#tese">A Tese</a></li>
-        <li><a href="#sistema">O Sistema</a></li>
-        <li><a href="#compound">Compound</a></li>
+        <li><a href="#sobre">O que fazemos</a></li>
+        <li><a href="#produtos">Produtos</a></li>
         <li><a href="#team">Time</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <button class="rb-btn rb-btn-sm rb-btn-crimson" onclick="openModal()">Conversar</button>
+    <button class="rb-btn rb-btn-sm rb-btn-crimson" onclick="openModal()">Falar com o time</button>
     <div class="rb-lang" role="navigation" aria-label="Idioma">
       <a href="/" class="active" aria-current="page" hreflang="pt-BR">PT</a>
       <span class="rb-lang-sep" aria-hidden="true">/</span>
@@ -243,95 +271,142 @@
   <section class="rb-hero" id="home">
     <div class="rb-hero-grain" aria-hidden="true"></div>
     <div class="rb-hero-inner">
-      <div class="rb-eyebrow rb-eyebrow-inv"><b>◆</b> COMPOUND STARTUP · BRASIL · 2026</div>
-      <h1 class="rb-display">Rebels</h1>
-      <p class="rb-lede" style="font-size:22px;font-weight:500;color:var(--paper);margin-bottom:16px;">O compound startup de educação e desenvolvimento profissional do Brasil.</p>
-      <p class="rb-lede">Três produtos. Uma camada de inteligência. Cada dado que um gera torna os outros mais potentes.</p>
+      <div class="rb-eyebrow rb-eyebrow-inv"><b>◆</b> AVALIAÇÃO · CORREÇÃO · ORIENTAÇÃO EDUCACIONAL</div>
+      <h1 class="rb-display">Avaliar bem é o que faz a educação avançar.</h1>
+      <p class="rb-lede">A Rebels reúne quatro produtos de avaliação e desenvolvimento educacional usados por mais de 800 instituições, de escolas de ensino fundamental a processos seletivos de grandes empresas.</p>
       <div class="rb-hero-ctas">
-        <a href="#tese" class="rb-btn rb-btn-crimson">Entenda a tese →</a>
-        <button class="rb-btn rb-btn-ghost-dark" onclick="openModal()">Falar com vendas</button>
+        <a href="#produtos" class="rb-btn rb-btn-crimson">Conheça os produtos →</a>
+        <a href="#" class="rb-hero-textlink" onclick="openModal();return false;">Falar com nosso time →</a>
       </div>
     </div>
   </section>
 
-  <section class="rb-section rb-section-paper2" id="tese">
+  <section class="rb-section rb-section-ink" id="numeros">
+    <p class="rb-stats-label">A escala em que a gente opera</p>
+    <div class="rb-stats">
+      <div class="rb-stat">
+        <div class="rb-stat-n"><span class="rb-stat-count" data-target="800">0</span>+</div>
+        <div class="rb-stat-l">instituições de ensino atendidas</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n"><span class="rb-stat-count" data-target="20">0</span></div>
+        <div class="rb-stat-l">estados brasileiros</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n"><span class="rb-stat-count" data-target="1">0</span> mi+</div>
+        <div class="rb-stat-l">alunos alcançados</div>
+      </div>
+      <div class="rb-stat">
+        <div class="rb-stat-n"><span class="rb-stat-count" data-target="400">0</span> mil+</div>
+        <div class="rb-stat-l">questões em banco proprietário</div>
+      </div>
+    </div>
+    <!-- TODO: números vêm dos sites individuais dos produtos (Imaginie e Fábrica de Provas) — validar como números consolidados do grupo antes de publicar -->
+  </section>
+
+  <section class="rb-section rb-section-paper2" id="sobre">
     <div class="rb-thesis">
-      <div class="rb-eyebrow"><b>01 ·</b> A TESE</div>
-      <p class="rb-thesis-body">
-        Construímos três produtos em torno de uma única camada: o <b>dado de aprendizagem e performance</b>.
-      </p>
-      <p class="rb-thesis-body">
-        A Imaginie captura <b>como</b> a pessoa pensa e escreve. A Fábrica de Provas mede <b>o que</b> ela sabe e onde trava. O BRG usa tudo isso para guiar a jornada profissional. Não são produtos separados — é um <span class="rb-marker">sistema composto</span> onde cada camada alimenta a próxima.
-      </p>
-      <p class="rb-thesis-body">Quem faz só correção compete com dezenas. Quem faz só prova compete com centenas.</p>
-      <p class="rb-thesis-kicker">Quem conecta escrita, avaliação e carreira numa única inteligência — <span class="rb-marker-crimson">esse não tem concorrente</span>.</p>
+      <div class="rb-eyebrow"><b>01 ·</b> O QUE FAZEMOS</div>
+      <h2 class="rb-h-md" style="margin-top:16px;">Uma tese, quatro produtos.</h2>
+      <p class="rb-thesis-body">Avaliação é o ponto em que a educação para de ser intuição e passa a ser decisão. Só que, na prática, quase todo mundo avalia no escuro: prova feita às pressas, correção que demora semanas, resultado que chega tarde demais para mudar algo, e uma escolha de carreira feita sem nenhum dado por trás.</p>
+      <p class="rb-thesis-body">A Rebels existe para fechar esse ciclo. Nossos quatro produtos cobrem a jornada inteira — criar e aplicar a avaliação, corrigir com critério, transformar o resultado em direção pedagógica e ajudar o aluno a decidir o próximo passo.</p>
+      <p class="rb-thesis-kicker">Cada um resolve um pedaço; <span class="rb-marker">juntos, resolvem o problema</span>.</p>
     </div>
   </section>
 
-  <section class="rb-section rb-section-paper" id="sistema">
+  <section class="rb-section rb-section-paper" id="produtos">
     <div class="rb-section-head">
-      <div class="rb-eyebrow"><b>02 ·</b> O SISTEMA</div>
-      <h2 class="rb-h-lg">Três produtos.<br>Uma <span class="rb-marker">camada</span>.</h2>
-      <p class="rb-lede-muted">Cada dado que entra por um lado sai como vantagem competitiva do outro.</p>
+      <div class="rb-eyebrow"><b>02 ·</b> OS PRODUTOS</div>
+      <h2 class="rb-h-lg">Os <span class="rb-marker">produtos</span>.</h2>
+      <p class="rb-lede-muted">Cada um com público, plataforma e time próprios.</p>
     </div>
     <div class="rb-prod-grid">
       <article class="rb-prod">
         <div class="rb-prod-head">
           <span class="rb-prod-num">01</span>
-          <span class="rb-prod-layer">LINGUAGEM</span>
+          <span class="rb-prod-layer">CORREÇÃO DE REDAÇÃO</span>
         </div>
         <h3 class="rb-prod-title">Imaginie</h3>
-        <p class="rb-prod-copy">Correção de redações com IA e feedback personalizado em minutos. O motor que captura como cada pessoa pensa, argumenta e estrutura ideias.</p>
-        <a href="#" class="rb-prod-link">Ver produto →</a>
+        <p class="rb-prod-copy">Plataforma de avaliações com correção de redação por competências, relatórios pedagógicos e painel de gestão. Cobre da educação infantil ao ensino superior, com foco em ENEM e vestibulares no ensino médio.</p>
+        <p class="rb-prod-audience">Para: escolas, redes de ensino e cursos preparatórios</p>
+        <a href="https://www.imaginie.com.br" target="_blank" rel="noopener" class="rb-prod-link" aria-label="Acessar o site da Imaginie">Acessar a Imaginie →</a>
       </article>
       <article class="rb-prod rb-prod-dark">
         <div class="rb-prod-head">
           <span class="rb-prod-num">02</span>
-          <span class="rb-prod-layer">AVALIAÇÃO</span>
+          <span class="rb-prod-layer">AVALIAÇÃO SEGURA</span>
         </div>
         <h3 class="rb-prod-title">Fábrica de Provas</h3>
-        <p class="rb-prod-copy">Avaliações inteligentes para certificações corporativas e processos seletivos seguros. Centenas de empresas medindo competência real — não achismo.</p>
-        <a href="#" class="rb-prod-link">Ver produto →</a>
+        <p class="rb-prod-copy">Criação, aplicação e correção automática de provas com proctoring, reconhecimento facial e trilha de auditoria completa. Banco com mais de 400 mil questões, white label, três idiomas, conformidade com LGPD e GDPR.</p>
+        <p class="rb-prod-audience">Para: instituições de ensino, certificadoras e empresas em processos seletivos</p>
+        <a href="https://www.fabricadeprovas.com.br" target="_blank" rel="noopener" class="rb-prod-link" aria-label="Acessar o site da Fábrica de Provas">Acessar a Fábrica de Provas →</a>
       </article>
       <article class="rb-prod">
         <div class="rb-prod-head">
           <span class="rb-prod-num">03</span>
-          <span class="rb-prod-layer">JORNADA</span>
+          <span class="rb-prod-layer">ORIENTAÇÃO E CAPTAÇÃO</span>
         </div>
         <h3 class="rb-prod-title">BRG Educacional</h3>
-        <p class="rb-prod-copy">IA que acompanha a pessoa do primeiro estudo à requalificação de carreira. Usa os dados de linguagem e performance do sistema para guiar cada passo.</p>
-        <a href="#" class="rb-prod-link">Ver produto →</a>
+        <p class="rb-prod-copy">Plataformas de orientação de carreira e projeto de vida que ajudam o aluno a escolher com clareza — e geram para a instituição um funil de candidatos realmente qualificados.</p>
+        <p class="rb-prod-audience">Para: instituições de ensino superior, redes e sistemas de ensino</p>
+        <a href="https://brgeducacional.com.br" target="_blank" rel="noopener" class="rb-prod-link" aria-label="Acessar o site da BRG Educacional">Acessar a BRG →</a>
+        <!-- TODO: confirmar posicionamento do produto BRG dentro do grupo antes de publicar -->
+      </article>
+      <article class="rb-prod rb-prod-dark">
+        <div class="rb-prod-head">
+          <span class="rb-prod-num">04</span>
+          <span class="rb-prod-layer">CONTEÚDO ENEM</span>
+        </div>
+        <h3 class="rb-prod-title">Portal Enem</h3>
+        <p class="rb-prod-copy">Conteúdo, materiais de estudo, redações nota 1000 e cobertura de calendário, inscrição e resultados. Gratuito e aberto para quem está se preparando.</p>
+        <p class="rb-prod-audience">Para: estudantes do ensino médio e candidatos ao ENEM</p>
+        <a href="https://www.enem.com.br" target="_blank" rel="noopener" class="rb-prod-link" aria-label="Acessar o site do Portal Enem">Acessar o Portal Enem →</a>
       </article>
     </div>
   </section>
 
-  <section class="rb-section rb-section-ink" id="compound">
+  <section class="rb-section rb-section-paper2" id="confianca">
     <div class="rb-section-head">
-      <div class="rb-eyebrow rb-eyebrow-inv"><b>03 ·</b> POR QUE COMPOUND</div>
+      <div class="rb-eyebrow"><b>03 ·</b> QUEM CONFIA</div>
+      <h2 class="rb-h-lg">Quem já <span class="rb-marker">usa</span>.</h2>
+      <p class="rb-lede-muted">De escolas públicas municipais a multinacionais, nossas plataformas rodam onde o erro custa caro.</p>
     </div>
-    <div class="rb-stats">
-      <div class="rb-stat">
-        <div class="rb-stat-n" data-target="3">3</div>
-        <div class="rb-stat-l">produtos integrados</div>
+    <!-- TODO: confirmar autorização de uso de marca de cada logo abaixo antes de publicar -->
+    <div class="rb-logos-row">
+      <span>Boston Consulting Group</span><span>SENAI</span><span>Volkswagen</span><span>SESC</span><span>FIERGS</span>
+    </div>
+    <div class="rb-trust-grid">
+      <div class="rb-trust-item"><h4>Conformidade</h4><p>LGPD e GDPR.</p></div>
+      <div class="rb-trust-item"><h4>Auditabilidade</h4><p>Cada ação registrada, cada resultado rastreável.</p></div>
+      <div class="rb-trust-item"><h4>Segurança na aplicação</h4><p>Proctoring e detecção de fraude nas avaliações de alta consequência.</p></div>
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-ink" id="como-trabalhamos">
+    <div class="rb-section-head">
+      <div class="rb-eyebrow rb-eyebrow-inv"><b>04 ·</b> COMO TRABALHAMOS</div>
+      <h2 class="rb-h-lg rb-inv">Por que a <span class="rb-marker-orange">Rebels</span>.</h2>
+      <p class="rb-lede">O nome é um incômodo com o jeito antigo de avaliar. A entrega é o oposto de improviso.</p>
+    </div>
+    <div class="rb-pillar-grid">
+      <div class="rb-pillar">
+        <h3 class="rb-pillar-title">Rigor pedagógico antes de tecnologia</h3>
+        <p class="rb-pillar-desc">Correção por competência, item calibrado, relatório que um coordenador consegue usar na segunda-feira. A tecnologia serve ao critério, não substitui ele.</p>
       </div>
-      <div class="rb-stat">
-        <div class="rb-stat-n" data-target="22">22</div>
-        <div class="rb-stat-l">agentes de IA transversais</div>
+      <div class="rb-pillar">
+        <h3 class="rb-pillar-title">Feito para escala e para auditoria</h3>
+        <p class="rb-pillar-desc">Nossas plataformas são usadas em avaliações onde um erro tem consequência real — seleção, certificação, vestibular. Isso define como construímos: rastreável, seguro e estável sob volume.</p>
       </div>
-      <div class="rb-stat">
-        <div class="rb-stat-n" data-target="26">26</div>
-        <div class="rb-stat-l">pessoas operando o sistema</div>
-      </div>
-      <div class="rb-stat">
-        <div class="rb-stat-n" data-target="1">1</div>
-        <div class="rb-stat-l">camada de dados unificada</div>
+      <div class="rb-pillar">
+        <h3 class="rb-pillar-title">Um grupo, não uma soma de empresas</h3>
+        <p class="rb-pillar-desc">Quatro produtos que compartilham tecnologia, banco de itens e inteligência de dados. O que um aprende, os outros herdam.</p>
       </div>
     </div>
   </section>
 
   <section class="rb-section rb-section-paper2" id="team">
     <div class="rb-section-head">
-      <div class="rb-eyebrow"><b>04 ·</b> QUEM OPERA O SISTEMA</div>
+      <div class="rb-eyebrow"><b>05 ·</b> QUEM OPERA O GRUPO</div>
       <h2 class="rb-h-lg">O <span class="rb-marker">time</span>.</h2>
     </div>
     <div class="rb-team-grid">
@@ -393,13 +468,24 @@
     </div>
   </section>
 
-  <section class="rb-section rb-section-paper" id="contato">
+  <section class="rb-section rb-section-paper" id="carreiras">
+    <div class="rb-cta-wrap">
+      <div class="rb-eyebrow"><b>06 ·</b> TRABALHE COM A GENTE</div>
+      <h2 class="rb-h-lg">Vem construir com a gente.</h2>
+      <p class="rb-lede-muted" style="margin-bottom:28px;">A gente trabalha com avaliação de milhões de alunos — problemas de produto, dados e pedagogia que não existem em muitos outros lugares. Se isso te interessa, dá uma olhada nas vagas abertas.</p>
+      <a href="#" class="rb-btn rb-btn-ghost" onclick="openModal();return false;">Ver vagas →</a>
+      <!-- TODO: trocar pelo link da página de carreiras (ou e-mail de RH) quando existir -->
+    </div>
+  </section>
+
+  <section class="rb-section rb-section-paper2" id="contato">
     <div class="rb-cta-wrap">
       <div class="rb-cta-box">
-        <div class="rb-eyebrow"><b>05 ·</b> VAMOS CONVERSAR</div>
+        <div class="rb-eyebrow"><b>07 ·</b> VAMOS CONVERSAR</div>
         <h2 class="rb-h-lg">Vamos conversar.</h2>
-        <p class="rb-lede">Escola, empresa ou investidor — se o que você leu faz sentido, a conversa começa aqui.</p>
-        <button class="rb-btn rb-btn-crimson rb-btn-lg" onclick="openModal()">Fale com a Rebels</button>
+        <p class="rb-lede">Se você quer levar uma das nossas plataformas para a sua instituição, avaliar uma parceria ou entender melhor o grupo, fala com a gente.</p>
+        <button class="rb-btn rb-btn-crimson rb-btn-lg" onclick="openModal()">Falar com o time →</button>
+        <!-- TODO: adicionar "Respondemos em até 1 dia útil." abaixo do botão apenas se o time confirmar que sustenta esse prazo -->
       </div>
     </div>
   </section>
@@ -407,7 +493,7 @@
   <footer class="rb-footer">
     <div class="rb-footer-top">
       <img src="assets/logos/rebels-logo-white.png" alt="Rebels" class="rb-footer-logo" />
-      <p class="rb-footer-tag">Compound startup de educação e desenvolvimento profissional.</p>
+      <p class="rb-footer-tag">Tecnologia de avaliação e desenvolvimento educacional.</p>
       <div class="rb-lang" role="navigation" aria-label="Idioma">
         <a href="/" class="active" aria-current="page" hreflang="pt-BR">PT</a>
         <span class="rb-lang-sep" aria-hidden="true">/</span>
@@ -416,10 +502,39 @@
         <a href="/es/" hreflang="es">ES</a>
       </div>
     </div>
+    <div class="rb-footer-cols">
+      <div class="rb-footer-col">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="https://www.imaginie.com.br" target="_blank" rel="noopener">Imaginie</a></li>
+          <li><a href="https://www.fabricadeprovas.com.br" target="_blank" rel="noopener">Fábrica de Provas</a></li>
+          <li><a href="https://brgeducacional.com.br" target="_blank" rel="noopener">BRG Educacional</a></li>
+          <li><a href="https://www.enem.com.br" target="_blank" rel="noopener">Portal Enem</a></li>
+        </ul>
+      </div>
+      <div class="rb-footer-col">
+        <h4>Rebels</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#carreiras">Carreiras</a></li>
+          <li><a href="#" onclick="openModal();return false;">Contato</a></li>
+        </ul>
+      </div>
+      <div class="rb-footer-col">
+        <h4>Legal</h4>
+        <!-- TODO: linkar páginas reais quando existirem -->
+        <ul>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">LGPD</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="rb-footer-bottom">
-      <span>© 2026 Rebels Education</span>
-      <span>São Paulo · Brasil</span>
-      <span>Todos os direitos reservados.</span>
+      <!-- TODO: preencher razão social e CNPJ -->
+      <span>© 2026 Rebels</span>
+      <span>[Razão social] · CNPJ [número]</span>
+      <span>São Paulo, SP</span>
     </div>
   </footer>
 
@@ -444,7 +559,7 @@
       <div id="modal-sent" style="display:none">
         <div class="rb-modal-sent">
           <div class="rb-modal-sent-mark">✓</div>
-          <p style="font-size:18px;color:var(--fg-2);margin-bottom:24px;">Recebido. A gente responde em até 48h.</p>
+          <p style="font-size:18px;color:var(--fg-2);margin-bottom:24px;">Recebido. Nosso time entra em contato.</p>
           <button class="rb-btn rb-btn-ghost" onclick="closeModal()">Fechar</button>
         </div>
       </div>
@@ -483,7 +598,7 @@
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.rb-stat-n').forEach(stat => {
+            entry.target.querySelectorAll('.rb-stat-count').forEach(stat => {
               const target = parseInt(stat.dataset.target);
               let current = 0; const inc = target / 50;
               const timer = setInterval(() => {
